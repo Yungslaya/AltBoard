@@ -2,7 +2,7 @@
 ## Title: Alt|cff6db3ffBoard|r
 ## Notes: All your characters on one page: raids, crafting cooldowns, rested XP and gold. Type /altboard
 ## Author: Yungslaya
-## Version: 0.9.0
+## Version: 1.0.0
 ## SavedVariables: AltBoardDB
 ## IconTexture: Interface\Icons\INV_Misc_GroupLooking
 ## AddonCompartmentFunc: AltBoard_OnCompartment

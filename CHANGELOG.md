@@ -2,6 +2,12 @@
 
 Every released version, newest first.
 
+## 1.0.0 (2026-12-26)
+
+- **Dungeon locks.** Characters below 60 show how many dungeons are locked. Point at the card to see which ones and how long is left. Made for Hardcore, where dungeons have a lockout below 60. If a lock is missing, please leave a comment on CurseForge.
+
+Type /reload after updating.
+
 ## 0.9.0 (2026-12-26)
 
 - **First release.** A card for each of your characters: raids open or done this week, crafting cooldowns, rested XP and gold. Type /altboard.

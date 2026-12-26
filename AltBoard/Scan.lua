@@ -16,7 +16,7 @@ function AB.LoadChar()
     if type(key) ~= "string" or type(name) ~= "string" then return nil end
     local c = AB.db.chars[key]
     if not c then
-        c = { raids = {}, cds = {}, known = {}, opened = {} }
+        c = { raids = {}, dungeons = {}, cds = {}, known = {}, opened = {} }
         AB.db.chars[key] = c
     end
     c.key, c.name = key, name
@@ -45,12 +45,18 @@ function AB.ScanRaids()
     local c = AB.char
     if not c then return end
     local n = num(ask(GetNumSavedInstances))
-    if not n then c.raidsAt = nil return end
+    if not n then c.raidsAt, c.dungeonsPart = nil, true return end
     local now, found, all, byName = time(), {}, true, {}
+    local dungeons, sure = {}, true                  -- dungeons with a lock (Hardcore has them below 60)
     for _, r in ipairs(AB.RaidList()) do byName[r.name] = r.map end
     for i = 1, n do
         local name, _, reset, _, locked, extended, _, isRaid, _, _, total, kills, _, map = ask(GetSavedInstanceInfo, i)
         map, reset = num(map) or (name and byName[name]), num(reset)
+        if isRaid == false and (locked or extended) and type(name) == "string" and reset then
+            dungeons[name] = math.max(dungeons[name] or 0, now + reset)
+        elseif not (isRaid or locked == false and extended == false) then
+            sure = false
+        end
         if isRaid == false or (locked == false and extended == false) or (reset and reset <= 0) then
             -- a dungeon, or an old save: nothing to show
         elseif isRaid and (locked or extended) and map and reset then
@@ -63,6 +69,11 @@ function AB.ScanRaids()
             all = false
         end
     end
+    if sure then c.dungeons = dungeons
+    else                                             -- part of the list was hidden: keep the locks we had
+        for name, ends in pairs(dungeons) do c.dungeons[name] = math.max(num(c.dungeons[name]) or 0, ends) end
+    end
+    c.dungeonsPart = not sure or nil
     if all then c.raids, c.raidsAt = found, now
     else                                             -- part of the list was hidden: never call the rest open
         for map, r in pairs(found) do c.raids[map] = r end

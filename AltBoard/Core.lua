@@ -46,6 +46,7 @@ function AB.LoadDB()
         if type(c) ~= "table" or type(c.name) ~= "string" then db.chars[k] = nil
         else
             if type(c.raids) ~= "table" then c.raids = {} end
+            if type(c.dungeons) ~= "table" then c.dungeons = {} end
             if type(c.cds) ~= "table" then c.cds = {} end
             if type(c.known) ~= "table" then c.known = {} end
             if type(c.opened) ~= "table" then c.opened = {} end
@@ -122,6 +123,19 @@ function AB.RaidList(all)
     end
     table.sort(extra, function(a, b) return a.map > b.map end)
     for i = 1, all and #extra or math.min(2, #extra) do list[#list + 1] = extra[i] end
+    return list
+end
+
+-- Dungeons a character is locked to, the soonest to open first. Only locks the game told us about.
+function AB.DungeonList(c, now)
+    local list = {}
+    for name, ends in pairs(c.dungeons or {}) do
+        if type(name) == "string" and num(ends) and ends > now then list[#list + 1] = { name = name, left = ends - now } end
+    end
+    table.sort(list, function(a, b)
+        if a.left ~= b.left then return a.left < b.left end
+        return a.name < b.name
+    end)
     return list
 end
 

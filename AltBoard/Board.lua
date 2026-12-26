@@ -128,6 +128,8 @@ local function showTip(card)
             GameTooltip:AddDoubleLine(r.name, s == "open" and "Open" or s == "done" and "Done" or s == "saved" and "Saved" or s == "part" and (kills .. " of " .. total .. " bosses") or "Not known", 1, 1, 1, 0.6, 0.8, 1)
         end
     end
+    for _, d in ipairs(AB.DungeonList(c, now)) do GameTooltip:AddDoubleLine(d.name, AB.TimeLeft(d.left) .. " left", 1, 1, 1, 0.6, 0.8, 1) end
+    if c.dungeonsPart then GameTooltip:AddLine("Some dungeon locks aren't known", 0.5, 0.57, 0.68) end
     for _, e in ipairs(AB.CooldownList(c, now)) do
         GameTooltip:AddDoubleLine(e.name, e.left <= 0 and "Ready" or AB.TimeLeft(e.left), 1, 1, 1, 1, 0.8, 0.24)
     end
@@ -163,6 +165,7 @@ local function buildCard(board)
     k.restText = label(k.rest, TEXT, 14, C.soft, "CENTER"); k.restText:SetPoint("TOP", 0, -68); say(k.restText, "rested XP")
     k.track = CreateFrame("Frame", nil, k.rest); k.track:SetSize(CARD_W - 32, 10); k.track:SetPoint("TOP", 0, -98); round(k.track, 5, C.track)
     k.fill = CreateFrame("Frame", nil, k.track); k.fill:SetPoint("LEFT"); k.fill:SetHeight(10); round(k.fill, 5, C.bar)
+    k.locked = label(k.rest, BOLD, 13, C.partText, "CENTER"); k.locked:SetPoint("TOP", 0, -115)
     k.gold = label(k, BOLD, 30, C.white, "CENTER"); k.gold:SetPoint("BOTTOM", -8, 27)
     k.g = label(k, BOLD, 20, C.gold); k.g:SetPoint("BOTTOMLEFT", k.gold, "BOTTOMRIGHT", 4, 3); say(k.g, "g")
     k.empty = label(k, TEXT, 15, C.dim, "CENTER"); k.empty:SetWordWrap(true)
@@ -211,6 +214,8 @@ local function fillCard(k, c, now, raids)
         k.rest:Show()
         say(k.pct, pct and (math.floor(pct + 0.5) .. "%") or "-")
         local w = (pct or 0) / math.max(150, pct or 0) * (CARD_W - 32)
+        local n = #AB.DungeonList(c, now)
+        say(k.locked, n == 0 and "" or c.dungeonsPart and n .. "+ dungeons locked" or n == 1 and "1 dungeon locked" or n .. " dungeons locked")
         k.fill:SetShown(w >= 1); k.fill:SetWidth(math.max(10, w))
     end
     local cds = AB.CooldownList(c, now)

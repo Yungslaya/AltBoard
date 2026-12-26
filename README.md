@@ -11,6 +11,7 @@ Type **/altboard**. Each character is added the first time you log in on it.
 ## On each card
 - **Raids.** OPEN, DONE, or how many bosses are down this week, for Barrow Deeps, Hyjal Summit and Onyxia's Lair.
 - **Crafting cooldowns.** Transmutes, Mooncloth and the Salt Shaker, with READY or the time left. Open the profession window once on that character.
+- **Dungeon locks.** How many dungeons are locked, for characters below 60. Point at the card to see which ones and the time left.
 - **Rested XP.** For characters below 60, counted up while they are logged out.
 - **Gold.** For each character, and all together at the top.
 
@@ -29,4 +30,5 @@ Type **/altboard**. Each character is added the first time you log in on it.
 `/altboard` open or close, `/altboard quiet` login line off or on, `/altboard reset` window back in the middle
 
 ## What's new
+- **1.0.0:** Shows which dungeons are locked on each character, and for how long. /reload.
 - **0.9.0:** First release. Fully restart WoW.
