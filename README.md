@@ -6,7 +6,7 @@ All your characters on one page, for **World of Warcraft: Forever**.
 
 Type **/altboard**. Each character is added the first time you log in on it.
 
-**This is a beta.** Alt Board is brand new. It passed our own checks, but it hasn't had time in the live game yet. If something looks wrong, please leave a comment on its CurseForge page.
+**Alt Board is brand new.** If something looks wrong, or you want something added, please leave a comment on its CurseForge page.
 
 ## On each card
 - **Raids.** OPEN, DONE, or how many bosses are down this week, for Barrow Deeps, Hyjal Summit and Onyxia's Lair.
@@ -29,4 +29,4 @@ Type **/altboard**. Each character is added the first time you log in on it.
 `/altboard` open or close, `/altboard quiet` login line off or on, `/altboard reset` window back in the middle
 
 ## What's new
-- **0.9.0:** First beta. Fully restart WoW.
+- **0.9.0:** First release. Fully restart WoW.
