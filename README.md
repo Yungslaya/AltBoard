@@ -25,6 +25,8 @@ Type **/altboard**. Each character is added the first time you log in on it.
 
 ![Gold and rested XP](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/05-gold.jpg)
 
+![Six languages](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/06-languages.jpg)
+
 ## Good to know
 - One chat line at login tells you which cooldowns are ready on your other characters.
 - Right-click a card to hide a bank character. One button brings it back.
@@ -32,9 +34,13 @@ Type **/altboard**. Each character is added the first time you log in on it.
 - Only your own characters are saved, on your own computer. Nothing is sent to anyone.
 - It only shows things. It never casts, crafts or moves gold.
 
+## Languages
+English, German, French, Spanish, Russian and Chinese. Only English has been tested in the game, so if a word looks wrong, please leave a comment.
+
 ## Commands
 `/altboard` open or close, `/altboard quiet` login line off or on, `/altboard reset` window back in the middle
 
 ## What's new
+- **1.1.0:** German, French, Spanish, Russian and Chinese. Fully restart WoW.
 - **1.0.0:** Shows which dungeons are locked on each character, and for how long. /reload.
 - **0.9.0:** First release. Fully restart WoW.

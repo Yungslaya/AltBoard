@@ -2,6 +2,12 @@
 
 Every released version, newest first.
 
+## 1.1.0 (2026-12-26)
+
+- **Five more languages.** The board now speaks German, French, Spanish, Russian and Chinese. If a word looks wrong, please tell us on CurseForge.
+
+Fully restart WoW after updating.
+
 ## 1.0.0 (2026-12-26)
 
 - **Dungeon locks.** Characters below 60 show how many dungeons are locked. Point at the card to see which ones and how long is left. Made for Hardcore, where dungeons have a lockout below 60. If a lock is missing, please leave a comment on CurseForge.

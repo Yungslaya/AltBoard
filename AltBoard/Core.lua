@@ -7,6 +7,7 @@
 ]]
 local _, AB = ...
 _G.AltBoard = AB
+local L = AB.L
 
 local secret = issecretvalue or function() return false end
 local function plain(v) if secret(v) then return nil end return v end
@@ -65,16 +66,16 @@ end
 -- "2 days", "47 hours", "20 min"
 function AB.TimeLeft(s)
     s = math.max(0, s)
-    if s >= 172800 then return math.floor(s / 86400 + 0.5) .. " days" end
-    if s > 3600 then return math.ceil(s / 3600) .. " hours" end
-    if s > 3540 then return "1 hour" end
-    return math.max(1, math.ceil(s / 60)) .. " min"
+    if s >= 172800 then return L("%d days", math.floor(s / 86400 + 0.5)) end
+    if s > 3600 then return L("%d hours", math.ceil(s / 3600)) end
+    if s > 3540 then return L("1 hour") end
+    return L("%d min", math.max(1, math.ceil(s / 60)))
 end
 
 function AB.Ago(s)
-    if s < 3600 then return "just now" end
-    if s < 172800 then local h = math.floor(s / 3600); return h .. (h == 1 and " hour ago" or " hours ago") end
-    return math.floor(s / 86400) .. " days ago"
+    if s < 3600 then return L("just now") end
+    if s < 172800 then local h = math.floor(s / 3600); return h == 1 and L("1 hour ago") or L("%d hours ago", h) end
+    return L("%d days ago", math.floor(s / 86400))
 end
 
 function AB.Commas(n)
@@ -189,7 +190,7 @@ AB.On("PLAYER_LOGIN", function()
     AB.LoadChar()
     if not AB.db.welcomed then
         AB.db.welcomed = true
-        C_Timer.After(5, function() AB.Say("Type /altboard to see your characters. Each one is added when you log in on it.") end)
+        C_Timer.After(5, function() AB.Say(L("Type /altboard to see your characters. Each one is added when you log in on it.")) end)
     end
 end)
 
@@ -199,7 +200,7 @@ SlashCmdList.ALTBOARD = function(msg)
     if not AB.db then return end
     if msg == "quiet" then
         AB.db.set.quiet = not AB.db.set.quiet
-        AB.Say(AB.db.set.quiet and "Login reminders are off." or "Login reminders are on.")
+        AB.Say(AB.db.set.quiet and L("Login reminders are off.") or L("Login reminders are on."))
     elseif msg == "reset" then
         AB.db.set.scale, AB.db.set.spot = 1, nil
         AB.PlaceBoard()

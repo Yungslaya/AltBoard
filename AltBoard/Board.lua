@@ -1,5 +1,6 @@
 -- The window: one card per character, five to a page.
 local _, AB = ...
+local L = AB.L
 local MEDIA = "Interface\\AddOns\\AltBoard\\Media\\"
 local BOLD, TEXT = MEDIA .. "Inter-SemiBold.ttf", MEDIA .. "Inter-Regular.ttf"
 local CARD_W, CARD_H, GAP, PAD, TOP, PER = 196, 462, 13, 28, 76, 5
@@ -121,21 +122,21 @@ local function showTip(card)
     GameTooltip:SetOwner(card, "ANCHOR_RIGHT")
     GameTooltip:AddLine(c.name, 1, 1, 1)
     if c.realm then GameTooltip:AddLine(c.realm, 0.7, 0.75, 0.85) end
-    GameTooltip:AddLine(c.key == AB.key and "Playing now" or ("Last played " .. AB.Ago(math.max(0, now - (c.seen or now)))), 0.7, 0.75, 0.85)
+    GameTooltip:AddLine(c.key == AB.key and L("Playing now") or L("Last played %s", AB.Ago(math.max(0, now - (c.seen or now)))), 0.7, 0.75, 0.85)
     if (c.level or 0) >= AB.RAID_LEVEL then
         for _, r in ipairs(AB.RaidList(true)) do
             local s, kills, total = AB.RaidState(c, r.map, now)
-            GameTooltip:AddDoubleLine(r.name, s == "open" and "Open" or s == "done" and "Done" or s == "saved" and "Saved" or s == "part" and (kills .. " of " .. total .. " bosses") or "Not known", 1, 1, 1, 0.6, 0.8, 1)
+            GameTooltip:AddDoubleLine(r.name, s == "open" and L("Open") or s == "done" and L("Done") or s == "saved" and L("Saved") or s == "part" and L("%d of %d bosses", kills, total) or L("Not known"), 1, 1, 1, 0.6, 0.8, 1)
         end
     end
-    for _, d in ipairs(AB.DungeonList(c, now)) do GameTooltip:AddDoubleLine(d.name, AB.TimeLeft(d.left) .. " left", 1, 1, 1, 0.6, 0.8, 1) end
-    if c.dungeonsPart then GameTooltip:AddLine("Some dungeon locks aren't known", 0.5, 0.57, 0.68) end
+    for _, d in ipairs(AB.DungeonList(c, now)) do GameTooltip:AddDoubleLine(d.name, L("%s left", AB.TimeLeft(d.left)), 1, 1, 1, 0.6, 0.8, 1) end
+    if c.dungeonsPart then GameTooltip:AddLine(L("Some dungeon locks aren't known"), 0.5, 0.57, 0.68) end
     for _, e in ipairs(AB.CooldownList(c, now)) do
-        GameTooltip:AddDoubleLine(e.name, e.left <= 0 and "Ready" or AB.TimeLeft(e.left), 1, 1, 1, 1, 0.8, 0.24)
+        GameTooltip:AddDoubleLine(L(e.name), e.left <= 0 and L("Ready") or AB.TimeLeft(e.left), 1, 1, 1, 1, 0.8, 0.24)
     end
     local m = c.money
-    if m then GameTooltip:AddDoubleLine("Gold", ("%sg %ds %dc"):format(gold(m), math.floor(m / 100) % 100, m % 100), 1, 1, 1, 1, 0.8, 0.24) end
-    if c.key ~= AB.key then GameTooltip:AddLine("Right-click to hide this card", 0.5, 0.57, 0.68) end
+    if m then GameTooltip:AddDoubleLine(L("Gold"), ("%sg %ds %dc"):format(gold(m), math.floor(m / 100) % 100, m % 100), 1, 1, 1, 1, 0.8, 0.24) end
+    if c.key ~= AB.key then GameTooltip:AddLine(L("Right-click to hide this card"), 0.5, 0.57, 0.68) end
     GameTooltip:Show()
 end
 
@@ -162,14 +163,14 @@ local function buildCard(board)
     k.rest = CreateFrame("Frame", nil, k)
     k.rest:SetPoint("TOPLEFT", 0, -HEAD_H); k.rest:SetSize(CARD_W, RAID_H)
     k.pct = label(k.rest, BOLD, 40, C.blue, "CENTER"); k.pct:SetPoint("TOP", 0, -18)
-    k.restText = label(k.rest, TEXT, 14, C.soft, "CENTER"); k.restText:SetPoint("TOP", 0, -68); say(k.restText, "rested XP")
+    k.restText = label(k.rest, TEXT, 14, C.soft, "CENTER"); k.restText:SetPoint("TOP", 0, -68); say(k.restText, L("rested XP"))
     k.track = CreateFrame("Frame", nil, k.rest); k.track:SetSize(CARD_W - 32, 10); k.track:SetPoint("TOP", 0, -98); round(k.track, 5, C.track)
     k.fill = CreateFrame("Frame", nil, k.track); k.fill:SetPoint("LEFT"); k.fill:SetHeight(10); round(k.fill, 5, C.bar)
     k.locked = label(k.rest, BOLD, 13, C.partText, "CENTER"); k.locked:SetPoint("TOP", 0, -115)
     k.gold = label(k, BOLD, 30, C.white, "CENTER"); k.gold:SetPoint("BOTTOM", -8, 27)
     k.g = label(k, BOLD, 20, C.gold); k.g:SetPoint("BOTTOMLEFT", k.gold, "BOTTOMRIGHT", 4, 3); say(k.g, "g")
     k.empty = label(k, TEXT, 15, C.dim, "CENTER"); k.empty:SetWordWrap(true)
-    k.empty:SetPoint("CENTER"); k.empty:SetWidth(CARD_W - 40); say(k.empty, "Log in on another character to add a card here")
+    k.empty:SetPoint("CENTER"); k.empty:SetWidth(CARD_W - 40); say(k.empty, L("Log in on another character to add a card here"))
     k.parts = { k.head, k.icon, k.ring, k.name, k.level, k.gold, k.g }
     k:SetScript("OnEnter", showTip)
     k:SetScript("OnLeave", function() hideTip(k) end)
@@ -194,7 +195,7 @@ local function fillCard(k, c, now, raids)
     k.head:SetVertexColor(cc[1], cc[2], cc[3], 0.62); k.ring:SetVertexColor(cc[1], cc[2], cc[3])
     k.icon:SetTexture("Interface\\Icons\\ClassIcon_" .. (c.class or "Warrior"))
     say(k.name, c.name)
-    say(k.level, "Level " .. (c.level or "-"))
+    say(k.level, L("Level %s", c.level or "-"))
     say(k.gold, c.money and gold(c.money) or "-")
     if (c.level or 0) >= AB.RAID_LEVEL then
         local h = RAID_H / #raids
@@ -203,10 +204,10 @@ local function fillCard(k, c, now, raids)
             r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, -HEAD_H - (i - 1) * h); r:SetSize(CARD_W, h)
             r.chip:SetHeight(math.min(26, h - 4))
             local s, kills, total = AB.RaidState(c, raid.map, now)
-            if s == "open" then r.Set(raid.name, "OPEN", C.green, C.greenText)
+            if s == "open" then r.Set(raid.name, L("OPEN"), C.green, C.greenText)
             elseif s == "part" then r.Set(raid.name, kills .. "/" .. total, C.chip, C.partText)
-            elseif s == "done" then r.Set(raid.name, "DONE", C.chip, C.chipText)
-            elseif s == "saved" then r.Set(raid.name, "SAVED", C.chip, C.chipText)
+            elseif s == "done" then r.Set(raid.name, L("DONE"), C.chip, C.chipText)
+            elseif s == "saved" then r.Set(raid.name, L("SAVED"), C.chip, C.chipText)
             else r.Set(raid.name, "-", C.chip, C.chipText) end
         end
     else
@@ -215,17 +216,17 @@ local function fillCard(k, c, now, raids)
         say(k.pct, pct and (math.floor(pct + 0.5) .. "%") or "-")
         local w = (pct or 0) / math.max(150, pct or 0) * (CARD_W - 32)
         local n = #AB.DungeonList(c, now)
-        say(k.locked, n == 0 and "" or c.dungeonsPart and n .. "+ dungeons locked" or n == 1 and "1 dungeon locked" or n .. " dungeons locked")
+        say(k.locked, n == 0 and "" or c.dungeonsPart and L("%d+ dungeons locked", n) or n == 1 and L("1 dungeon locked") or L("%d dungeons locked", n))
         k.fill:SetShown(w >= 1); k.fill:SetWidth(math.max(10, w))
     end
     local cds = AB.CooldownList(c, now)
     k.noCds:SetShown(#cds == 0)
-    say(k.noCds, c.unopened and "Open your profession window once" or "No cooldowns")
+    say(k.noCds, c.unopened and L("Open your profession window once") or L("No cooldowns"))
     local h = CD_H / math.max(1, math.min(2, #cds))
     for i = 1, math.min(2, #cds) do
         local r, e = k.cds[i], cds[i]
         r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, -HEAD_H - RAID_H - (i - 1) * h); r:SetSize(CARD_W, h)
-        if e.left <= 0 then r.Set(e.name, "READY", C.gold, C.yellowText) else r.Set(e.name, AB.TimeLeft(e.left), C.chip, C.soft) end
+        if e.left <= 0 then r.Set(L(e.name), L("READY"), C.gold, C.yellowText) else r.Set(L(e.name), AB.TimeLeft(e.left), C.chip, C.soft) end
     end
 end
 
@@ -267,9 +268,10 @@ function AB.BuildBoard()
     f.title = label(f, BOLD, 28, C.white); f.title:SetPoint("TOPLEFT", PAD, -24); say(f.title, "ALT BOARD")
     f.reset = label(f, TEXT, 16, C.soft); f.reset:SetPoint("LEFT", f.title, "RIGHT", 16, -3)
     f.close = button(f, 30, "x", nil, function() f:Hide() end); f.close:SetPoint("TOPRIGHT", -PAD + 8, -24)
-    f.bigger = button(f, 30, nil, "+", function() resize(0.1) end); f.bigger:SetPoint("RIGHT", f.close, "LEFT", -6, 0); f.bigger.tip = "Bigger"
-    f.smaller = button(f, 30, nil, "-", function() resize(-0.1) end); f.smaller:SetPoint("RIGHT", f.bigger, "LEFT", -6, 0); f.smaller.tip = "Smaller"
+    f.bigger = button(f, 30, nil, "+", function() resize(0.1) end); f.bigger:SetPoint("RIGHT", f.close, "LEFT", -6, 0); f.bigger.tip = L("Bigger")
+    f.smaller = button(f, 30, nil, "-", function() resize(-0.1) end); f.smaller:SetPoint("RIGHT", f.bigger, "LEFT", -6, 0); f.smaller.tip = L("Smaller")
     f.total = label(f, BOLD, 18, C.gold, "RIGHT"); f.total:SetPoint("RIGHT", f.smaller, "LEFT", -16, 0)
+    f.reset:SetPoint("RIGHT", f.total, "LEFT", -12, 0)
     f.next = button(f, 30, "left", nil, function() f.page = f.page + 1; AB.Refresh() end); f.next.icon:SetTexCoord(1, 0, 0, 1)
     f.prev = button(f, 30, "left", nil, function() f.page = f.page - 1; AB.Refresh() end)
     f.pages = label(f, BOLD, 15, C.soft, "CENTER")
@@ -309,15 +311,15 @@ function AB.Refresh()
     local foot = pages > 1 or hidden > 0
     f:SetSize(PAD * 2 + shown * CARD_W + (shown - 1) * GAP, TOP + CARD_H + (foot and 56 or 24))
     local secs = C_DateAndTime and AB.Num(AB.Ask(C_DateAndTime.GetSecondsUntilWeeklyReset))
-    say(f.reset, secs and secs > 0 and ("Raids reset in " .. AB.TimeLeft(secs)) or "")
+    say(f.reset, secs and secs > 0 and L("Raids reset in %s", AB.TimeLeft(secs)) or "")
     local total = 0
     for _, c in pairs(AB.db.chars) do total = total + (AB.Num(c.money) or 0) end
-    say(f.total, "All: " .. gold(total) .. "g")
+    say(f.total, L("All: %sg", gold(total)))
     f.prev:SetShown(pages > 1); f.next:SetShown(pages > 1); f.pages:SetShown(pages > 1)
     f.prev:SetEnabled(f.page > 1); f.next:SetEnabled(f.page < pages)
     f.prev:SetAlpha(f.page > 1 and 1 or 0.35); f.next:SetAlpha(f.page < pages and 1 or 0.35)
     say(f.pages, f.page .. " / " .. pages)
-    f.hidden:SetShown(hidden > 0); say(f.hidden.text, "Show hidden (" .. hidden .. ")")
+    f.hidden:SetShown(hidden > 0); say(f.hidden.text, L("Show hidden (%d)", hidden))
 end
 
 function AB.Toggle()

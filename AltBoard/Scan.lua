@@ -218,12 +218,12 @@ function AB.TellReady()
         for _, e in pairs(c.cds) do
             if type(e) == "table" and num(e.ready) and e.ready <= now and not e.told then
                 e.told = true
-                if c.key ~= AB.key then lines[#lines + 1] = e.name .. " on " .. c.name end
+                if c.key ~= AB.key then lines[#lines + 1] = AB.L("%s on %s", AB.L(e.name), c.name) end
             end
         end
     end
     table.sort(lines)
-    if #lines > 0 then AB.Say("Ready: " .. table.concat(lines, ", ") .. ".") end
+    if #lines > 0 then AB.Say(AB.L("Ready: %s.", table.concat(lines, ", "))) end
 end
 
 -- Many events come in bursts: do each job once, a moment later
