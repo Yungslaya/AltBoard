@@ -4,6 +4,10 @@
 
 All your characters on one page, for **World of Warcraft: Forever**.
 
+[![Watch the video: All your alts on one page](https://img.youtube.com/vi/dwvlvDTE3vM/maxresdefault.jpg)](https://youtu.be/dwvlvDTE3vM)
+
+**[Watch the video on YouTube](https://youtu.be/dwvlvDTE3vM)**
+
 Type **/altboard**. Each character is added the first time you log in on it.
 
 **Alt Board is brand new.** If something looks wrong, or you want something added, please leave a comment on its CurseForge page.
