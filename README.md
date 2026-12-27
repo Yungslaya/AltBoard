@@ -17,7 +17,13 @@ Type **/altboard**. Each character is added the first time you log in on it.
 
 ![The board](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/01-board.jpg)
 
-![More pages](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/02-pages.jpg)
+![Raids open or done](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/02-raids.jpg)
+
+![Crafting cooldowns](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/03-crafting.jpg)
+
+![Dungeon locks](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/04-dungeons.jpg)
+
+![Gold and rested XP](https://raw.githubusercontent.com/Yungslaya/AltBoard/main/.previews/05-gold.jpg)
 
 ## Good to know
 - One chat line at login tells you which cooldowns are ready on your other characters.
