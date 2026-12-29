@@ -2,6 +2,12 @@
 
 Every released version, newest first.
 
+## 1.1.1 (2026-12-28)
+
+- **New icon and name.** A new icon, and the maker is now called Undergeared.
+
+Fully restart WoW after updating.
+
 ## 1.1.0 (2026-12-26)
 
 - **Five more languages.** The board now speaks German, French, Spanish, Russian and Chinese. If a word looks wrong, please tell us on CurseForge.

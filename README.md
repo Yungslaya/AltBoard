@@ -45,6 +45,7 @@ English, German, French, Spanish, Russian and Chinese. Only English has been tes
 `/altboard` open or close, `/altboard quiet` login line off or on, `/altboard reset` window back in the middle
 
 ## What's new
+- **1.1.1:** A new icon, and the maker is now called Undergeared. Fully restart WoW after updating.
 - **1.1.0:** German, French, Spanish, Russian and Chinese. Fully restart WoW.
 - **1.0.0:** Shows which dungeons are locked on each character, and for how long. /reload.
 - **0.9.0:** First release. Fully restart WoW.
